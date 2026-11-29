@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repo" /></a>
   <a href="https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning"><img src="https://img.shields.io/badge/Deploy%20with-Vercel-black?style=for-the-badge&logo=vercel" alt="Deploy on Vercel" /></a>
-  <a href="https://stable-diffusion-artwork-fine-tuning-lithik-raj.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel%20Production-00ffc8?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
+  <a href="https://stable-diffusion-artwork-fine-tunin.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel%20Production-00ffc8?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT" />
 </p>
 
@@ -27,7 +27,7 @@
 |---|---|---|
 | 🐙 **GitHub Repository** | [github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning](https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning) | Notebooks, weights, and artwork generator |
 | ⚡ **Vercel 1-Click Deploy** | [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning) | Instant cloud web deployment |
-| 🌐 **Vercel Live Application** | [stable-diffusion-artwork-fine-tuning-lithik-raj.vercel.app](https://stable-diffusion-artwork-fine-tuning-lithik-raj.vercel.app) | Live interactive artwork studio & gallery |
+| 🌐 **Vercel Live Application** | [stable-diffusion-artwork-fine-tuning-lithik-raj.vercel.app](https://stable-diffusion-artwork-fine-tunin.vercel.app) | Live interactive artwork studio & gallery |
 
 ---
 
