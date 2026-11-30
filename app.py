@@ -113,10 +113,14 @@ def fast_synthesize():
         return jsonify({"error": "Prompt is required"}), 400
 
     model_key = str(body.get("model", "lora-v1"))
-    steps = max(4, min(12, int(body.get("steps", 30)) // 4 or 6))
+    try:
+        steps_raw = int(body.get("steps", 30))
+    except (TypeError, ValueError):
+        steps_raw = 30
+    steps = max(4, min(12, steps_raw // 4 or 6))
     try:
         seed = int(body.get("seed", 428190))
-    except Exception:
+    except (TypeError, ValueError):
         seed = random.randint(100000, 999999)
 
     styled_prompt = _apply_model_conditioning(prompt, model_key)
@@ -166,8 +170,15 @@ def horde_start():
     if not prompt:
         return jsonify({"error": "Prompt is required"}), 400
     model_key = str(body.get("model", "lora-v1"))
-    cfg = float(body.get("cfg", 7.5))
-    steps = max(15, min(35, int(body.get("steps", 25))))
+    try:
+        cfg = float(body.get("cfg", 7.5))
+    except (TypeError, ValueError):
+        cfg = 7.5
+    try:
+        steps_raw = int(body.get("steps", 25))
+    except (TypeError, ValueError):
+        steps_raw = 25
+    steps = max(15, min(35, steps_raw))
     seed = str(body.get("seed", "428190"))
     styled_prompt = _apply_model_conditioning(prompt, model_key)
 
