@@ -1,45 +1,39 @@
-# 🎨 Stable Diffusion Artwork Fine-Tuning (LoRA & BLIP)
+# Stable Diffusion Artwork Fine-Tuning (LoRA & BLIP)
 
-<p align="center">
-  <strong>Domain-Specific Diffusion Model Fine-Tuning using Low-Rank Adaptation (LoRA), BLIP Automated Captioning, and PyTorch Diffusers.</strong>
-</p>
+**Domain-specific diffusion model fine-tuning using Low-Rank Adaptation (LoRA), BLIP automated captioning, and PyTorch Diffusers.**
 
-<p align="center">
-  <a href="https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repo" /></a>
-  <a href="https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning"><img src="https://img.shields.io/badge/Deploy%20with-Vercel-black?style=for-the-badge&logo=vercel" alt="Deploy on Vercel" /></a>
-  <a href="https://stable-diffusion-artwork-fine-tunin.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel%20Production-00ffc8?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT" />
-</p>
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning)
+[![Deploy with Vercel](https://img.shields.io/badge/Deploy%20with-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel%20Production-1f2937?style=for-the-badge&logo=vercel)](https://stable-diffusion-artwork-fine-tunin.vercel.app)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
-  <img src="https://img.shields.io/badge/Diffusers-HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />
-  <img src="https://img.shields.io/badge/PEFT-LoRA-8B5CF6?style=flat-square" />
-  <img src="https://img.shields.io/badge/BLIP-Salesforce-00A4E4?style=flat-square" />
-</p>
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Diffusers](https://img.shields.io/badge/Diffusers-HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
+![PEFT](https://img.shields.io/badge/PEFT-LoRA-8B5CF6?style=flat-square)
+![BLIP](https://img.shields.io/badge/BLIP-Salesforce-00A4E4?style=flat-square)
 
 ---
 
-## 📌 Live Deployments & Quick Links
+## Live Deployments & Quick Links
 
 | Resource | Direct Link | Description |
 |---|---|---|
-| 🐙 **GitHub Repository** | [github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning](https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning) | Notebooks, weights, and artwork generator |
-| ⚡ **Vercel 1-Click Deploy** | [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning) | Instant cloud web deployment |
-| 🌐 **Vercel Live Application** | [stable-diffusion-artwork-fine-tuning-lithik-raj.vercel.app](https://stable-diffusion-artwork-fine-tunin.vercel.app) | Live interactive artwork studio & gallery |
+| **GitHub Repository** | [github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning](https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning) | Training notebook, Flask inference studio, and configs |
+| **Vercel Live Application** | [stable-diffusion-artwork-fine-tunin.vercel.app](https://stable-diffusion-artwork-fine-tunin.vercel.app) | Live interactive artwork synthesis studio |
+| **Vercel 1-Click Deploy** | [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https://github.com/lithik-raj/Stable-Diffusion-Artwork-Fine-Tuning) | Instant cloud web deployment |
 
 ---
 
-## 📖 Executive Summary
+## Executive Summary
 
-Base foundational latent diffusion models (such as vanilla Stable Diffusion v1.5) produce photorealistic imagery across generic domains, but often fail to faithfully reproduce distinct, high-fidelity fine art styles, painterly brushstrokes, dynamic impasto, and specialized color palettes.
+Base foundational latent diffusion models (such as vanilla Stable Diffusion v1.5) produce generic imagery across broad domains, but often fail to faithfully capture cohesive painterly styles, expressive brushstrokes, impasto texture, and curated color palettes.
 
-This project delivers an end-to-end **Generative AI pipeline** that adapts **Stable Diffusion v1.5** to a curated artistic domain using **Low-Rank Adaptation (LoRA)** and **BLIP (Bootstrapping Language-Image Pre-training)** captioning. By freezing base transformer attention weights and updating low-rank decomposition matrices ($r=8, \alpha=16$), the training pipeline achieves fast convergence and style fidelity on consumer GPU hardware.
+This project delivers an end-to-end generative AI pipeline that adapts **Stable Diffusion** to an artistic domain using **Low-Rank Adaptation (LoRA)** and **BLIP (Bootstrapping Language-Image Pre-training)** captioning. By freezing base transformer attention weights and training low-rank decomposition matrices ($r=8, \alpha=16$), the pipeline achieves fast convergence and style fidelity on consumer GPU hardware.
 
 ---
 
-## 🧠 Architecture & Methodology
+## Architecture & Methodology
 
 ```mermaid
 flowchart LR
@@ -55,38 +49,46 @@ flowchart LR
 
 ---
 
-## 🖼️ Sample Outputs
+## Interactive Web Studio
 
-| Sample Output 1 | Sample Output 2 |
-|:---:|:---:|
-| ![Artwork 1](output_image(1).png) | ![Artwork 2](output_image(2).png) |
-| *Prompt: Ethereal celestial artwork with brushstroke adaptation* | *Prompt: Mystic vibrant landscape with cross-attention LoRA* |
+The deployed Flask web studio (`app.py` + `index.html`) provides live prompt-driven artwork synthesis with adjustable guidance scale (CFG), denoising steps, random/fixed seeds, and model conditioning weights:
+
+- **Direct GPU Space Race**: Streams live Gradio inference results across fast diffusion backends.
+- **Server Relay (`/api/fast`)**: Concurrent Flask backend fallback when direct browser requests are throttled.
+- **Distributed Cluster Fallback (`/api/horde/start`, `/api/horde/status/<id>`)**: Asynchronous AI Horde queue polling for reliable fallback generation.
 
 ---
 
-## 🚀 Execution & Colab Reproduction
+## Execution & Colab Reproduction
 
 1. Open `Stable_Diffusion_Artwork_FineTuning.ipynb` in [Google Colab](https://colab.research.google.com).
-2. Set hardware runtime to **GPU (T4 / A100)**.
-3. Install required libraries:
+2. Set the hardware runtime to **GPU (T4 / A100)**.
+3. Install required training dependencies:
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements-gpu.txt
    ```
 4. Run all cells to execute BLIP captioning, LoRA rank injection, and fine-tuning.
 
 ---
 
-## ☁️ Vercel Web Deployment
+## Local Web Server & Vercel Deployment
 
-This repository includes a standalone **Interactive Artwork Studio** built in HTML5/CSS3 and configured with `vercel.json` for zero-configuration, instant Vercel deployment.
+Run the web studio locally with Python 3.10+:
 
-1. Open **[vercel.com/new](https://vercel.com/new)**
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+For Vercel deployment, the repository is configured with `vercel.json` and `api/index.py` (`@vercel/python`):
+
+1. Open [vercel.com/new](https://vercel.com/new)
 2. Import `Stable-Diffusion-Artwork-Fine-Tuning`
-3. Click **Deploy**!
+3. Click **Deploy**
 
 ---
 
-## 📄 License & Author
+## License & Author
 
 - **Author**: [Lithik Raj](https://github.com/lithik-raj)
 - **License**: [MIT](LICENSE)

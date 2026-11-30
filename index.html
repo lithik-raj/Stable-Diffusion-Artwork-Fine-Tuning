@@ -143,11 +143,44 @@
       position: relative;
       overflow: hidden;
     }
+    .canvas-placeholder {
+      flex: 1;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--secondary);
+    }
+    .canvas-placeholder-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+    .canvas-placeholder-text {
+      font-size: 14px;
+      color: var(--secondary);
+      max-width: 280px;
+      line-height: 1.5;
+    }
+    .canvas-placeholder-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
     .canvas-preview img {
       width: 100%;
       height: 340px;
       object-fit: cover;
-      display: block;
+      display: none;
     }
     .preview-info {
       width: 100%;
@@ -155,15 +188,16 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       font-size: 13px;
+      display: none;
     }
 
     .progress-bar-container {
-      width: 80%;
+      width: calc(100% - 32px);
       height: 6px;
       background: var(--raised);
       border-radius: 4px;
       overflow: hidden;
-      margin-top: 12px;
+      margin: 12px auto;
       display: none;
     }
     .progress-bar {
@@ -172,31 +206,6 @@
       background: var(--accent);
       transition: width 150ms var(--ease);
     }
-
-    .gallery-section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px 56px;
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-top: 16px;
-    }
-    .gallery-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 150ms var(--ease);
-    }
-    .gallery-card:hover { border-color: var(--border-strong); }
-    .gallery-card img { width: 100%; height: 260px; object-fit: cover; display: block; }
-    .gallery-card-body { padding: 16px; }
-    .gallery-title { font-weight: 500; font-size: 15px; margin-bottom: 4px; }
-    .gallery-meta { font-size: 13px; color: var(--secondary); }
 
     footer {
       max-width: 1200px;
@@ -297,41 +306,21 @@
       </div>
 
       <div class="canvas-preview" id="canvasBox">
-        <img id="mainImage" src="output_image(1).png" alt="Rendered Artwork"/>
+        <div class="canvas-placeholder" id="canvasPlaceholder">
+          <div class="canvas-placeholder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div class="canvas-placeholder-text">Enter a prompt and synthesize an image to view output</div>
+          <div class="canvas-placeholder-meta mono">512 × 512 latent canvas</div>
+        </div>
+        <img id="mainImage" alt="Rendered Artwork" style="display:none;"/>
         <div class="progress-bar-container" id="progBarCont">
           <div class="progress-bar" id="progBar"></div>
         </div>
-        <div class="preview-info" id="imgInfo">
-          <strong>Active latent output</strong><br/>
-          <span class="mono" style="color:#aaa398; font-size:12px;">Seed: 428190 | CFG: 7.5 | DPMSolverMultistep | LoRA Rank 8</span>
-        </div>
+        <div class="preview-info" id="imgInfo" style="display:none;"></div>
       </div>
     </div>
   </div>
-
-  <!-- Real Output Gallery -->
-  <section class="gallery-section">
-    <div class="panel-title" style="margin-bottom: 12px;">
-      <span>Fine-tuning specimen gallery</span>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-card" onclick="switchPreview('output_image(1).png', 'Celestial Artwork Portrait | LoRA Adapted')">
-        <img src="output_image(1).png" alt="Artwork Sample 1"/>
-        <div class="gallery-card-body">
-          <div class="gallery-title">Sample output 1</div>
-          <div class="gallery-meta">Ethereal fantasy artwork with custom brushstroke adaptation</div>
-        </div>
-      </div>
-
-      <div class="gallery-card" onclick="switchPreview('output_image(2).png', 'Mystic Landscape Canvas | Fine-Tuned SD')">
-        <img src="output_image(2).png" alt="Artwork Sample 2"/>
-        <div class="gallery-card-body">
-          <div class="gallery-title">Sample output 2</div>
-          <div class="gallery-meta">Atmospheric oil landscape with cross-attention LoRA</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <p>Trained and maintained by <a href="https://github.com/lithik-raj" target="_blank">Lithik Raj</a> • Built with PyTorch, Diffusers, PEFT, and BLIP</p>
@@ -340,9 +329,13 @@
   <script>
     function setPrompt(text) { document.getElementById('promptInput').value = text; }
     function randomSeed() { document.getElementById('seedInput').value = Math.floor(Math.random() * 900000) + 100000; }
-    function switchPreview(src, label) {
-      document.getElementById('mainImage').src = src;
-      document.getElementById('imgInfo').innerHTML = `<strong>${label}</strong><br/><span style="color:#94a3b8; font-size:0.75rem;">Resolution: 512x512 | Format: PNG | Model: SD-v1.5 + LoRA</span>`;
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
     function applyModelHint(prompt, modelKey) {
@@ -414,7 +407,7 @@
         if (st.done && (st.data_url || st.url)) {
           return { url: st.data_url || st.url, engine: `AI Horde (${st.model || 'SD'})` };
         }
-        statusEl.innerText = `● Queue #${st.queue_position || 0} (~${st.wait_time || 5}s)...`;
+        statusEl.innerText = `Queue #${st.queue_position || 0} (~${st.wait_time || 5}s)...`;
       }
       throw new Error('Synthesis timed out');
     }
@@ -427,6 +420,9 @@
       const progCont = document.getElementById('progBarCont');
       const prog = document.getElementById('progBar');
       const status = document.getElementById('renderStatus');
+      const placeholder = document.getElementById('canvasPlaceholder');
+      const mainImage = document.getElementById('mainImage');
+      const imgInfo = document.getElementById('imgInfo');
       const steps = parseInt(document.getElementById('stepsRange').value);
       const seed = parseInt(document.getElementById('seedInput').value) || 428190;
       const cfg = parseFloat(document.getElementById('cfgRange').value);
@@ -469,10 +465,13 @@
         }
 
         const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
-        document.getElementById('mainImage').src = output.url;
-        document.getElementById('imgInfo').innerHTML =
-          `<strong>Synthesized artwork (${output.engine})</strong><br/>` +
-          `<span class="mono" style="color:#aaa398; font-size:12px;">Prompt: ${prompt.slice(0, 72)} | Weight: ${modelKey} | Seed: ${seed} | Steps: ${steps} | CFG: ${cfg}</span>`;
+        if (placeholder) placeholder.style.display = 'none';
+        mainImage.src = output.url;
+        mainImage.style.display = 'block';
+        imgInfo.style.display = 'block';
+        imgInfo.innerHTML =
+          `<strong>Synthesized artwork (${escapeHtml(output.engine)})</strong><br/>` +
+          `<span class="mono" style="color:#aaa398; font-size:12px;">Prompt: ${escapeHtml(prompt.slice(0, 72))} | Weight: ${escapeHtml(modelKey)} | Seed: ${seed} | Steps: ${steps} | CFG: ${cfg}</span>`;
         status.style.color = '#4cc38a';
         status.innerText = `Complete (${elapsed}s)`;
       } catch (err) {
@@ -486,7 +485,7 @@
           prog.style.width = '0%';
         }, 300);
         btn.disabled = false;
-        btn.innerHTML = '<span>Synthesize artwork</span>';
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Synthesize artwork</span>';
       }
     }
   </script>
